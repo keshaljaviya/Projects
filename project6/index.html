@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Changer</title>
+  </head>
+  <body>
+    <div class="nav">
+      <button class="btn">Home</button>
+      <button class="btn">Youtube channel</button>
+    </div>
+    <h2>Start should change background color everysecond!</h2>
+    <button id="stop">Stop</button>
+    <button id="start">Start</button>
+  </body>
+  <script>
+    const randomColour = function () {
+      const hex = "0123456789ABCDEF";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += hex[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    };
+
+    let intervalId;
+    const startChangingColor = function () {
+      intervalId = setInterval(chnageBgColor, 1000);
+
+      function chnageBgColor() {
+        document.body.style.backgroundColor = randomColour();
+      }
+    };
+
+    const stopChangingColor = function () {
+      clearInterval(intervalId);
+      intervalId = null;
+    };
+
+    document
+      .querySelector("#start")
+      .addEventListener("click", startChangingColor);
+
+    document
+      .querySelector("#stop")
+      .addEventListener("click", stopChangingColor);
+  </script>
+</html>
