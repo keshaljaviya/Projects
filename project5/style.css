@@ -1,0 +1,37 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #212121;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+nav{
+    background: white;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a{
+    text-decoration: none;
+    color: black;
+    border: 1px solid black;
+    padding: 8px 20px;
+    margin: 0 5px;
+    display: inline-block;
+}
+
+.project{
+    height: calc(100vh - 60px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.key{
+    font-size: 20px;
+}
